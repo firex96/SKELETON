@@ -60,7 +60,7 @@
 ### 2.5 예외
 
 - `GlobalExceptionHandler` 의 `IllegalArgumentException`(400)·`NoSuchElementException`(404) 핸들러를 지운다.
-- JDK 예외 발생 지점 판정(설계 계획 §7): 클라이언트 입력으로 닿는 곳은 OAuth2 토큰 엔드포인트 필수 파라미터 누락 세 지점뿐이고 `OAuth2Exception(invalid_request)` 로 바꾼다(E4). 나머지는 설정·불변식·호출자 선검증 지점이라 JDK 예외 그대로(500). 지점별 표는 단위 구현 설계에 둔다.
+- JDK 예외 발생 지점 판정(설계 계획 §7): 클라이언트 입력으로 닿는 곳은 OAuth2 토큰 엔드포인트 필수 파라미터 누락 세 지점(`OAuth2Exception(invalid_request)` 로, E4)과 비밀번호 인코딩·비교의 BCrypt 72바이트 제한(업무 예외 400·인증 실패로)이다. 나머지는 설정·불변식·호출자 선검증 지점이라 JDK 예외 그대로(500). 지점별 표는 단위 구현 설계에 둔다.
 
 ## 3. 문서 요구사항
 
