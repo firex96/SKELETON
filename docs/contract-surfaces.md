@@ -50,7 +50,6 @@
 | conventions 타입 선언 | .claude/rules/conventions.md#타입 선언 | 3 | section | |
 | UnresolvedPlaceholderGuard | config/UnresolvedPlaceholderGuard.kt | 3 | full | |
 | MapstructConfiguration | config/MapstructConfiguration.kt | 3 | full | |
-| ProductJdbcEntity | persistence/jdbc/entity/main/ProductJdbcEntity.kt | public internal | full | |
 | CodedException | exception/CodedException.kt | public internal | full | |
 | ClientBadRequestException | exception/ClientBadRequestException.kt | public internal | full | |
 | ItemNotFoundException | exception/ItemNotFoundException.kt | public internal | full | |
@@ -64,12 +63,11 @@
 | LayeringConventionTest | src/test/unit/kotlin/<BASE>/convention/LayeringConventionTest.kt | 3 | full | |
 | OneClassPerFileConventionTest | src/test/unit/kotlin/<BASE>/convention/OneClassPerFileConventionTest.kt | 3 | full | |
 | TransactionManagerConventionTest | src/test/unit/kotlin/<BASE>/convention/TransactionManagerConventionTest.kt | 3 | full | |
+| JdbcRepositoryConventionTest | src/test/unit/kotlin/<BASE>/convention/JdbcRepositoryConventionTest.kt | 3 | full | |
 | MapStructConstructorMappingTest | src/test/unit/kotlin/<BASE>/mapper/MapStructConstructorMappingTest.kt | 3 | full | |
 | KotestProjectConfig(integration) | src/test/integration/kotlin/<BASE>/config/KotestIntegrationProjectConfig.kt@extensions | 3 | props | |
 | KotestProjectConfig(e2e) | src/test/e2e/kotlin/<BASE>/config/KotestE2eProjectConfig.kt@extensions | public internal | props | |
 | 공통 테스트 의존성 버전 | build.gradle.kts@com.ninja-squad:springmockk,io.mockk:mockk,io.kotest:kotest-runner-junit5,io.kotest:kotest-extensions-spring,io.github.classgraph:classgraph | 3 | deps | |
-
-`ProductJdbcEntity` 는 public·internal 만 대조한다 — batch 는 같은 엔티티를 `persistence/jdbc/entity/sub/` 에 두고 KDoc 의 스키마 이름 한 줄이 달라, `full` 모드의 단일 경로로는 비교할 수 없다. batch 쪽은 이 장치가 감시하지 않는다.
 
 ### `symbols` 모드가 필요한 이유
 
@@ -132,6 +130,10 @@
 | 로그인 보호 집행(HTTP) | public | LoginProtectionE2ETest | e2e | AUTH001 / isLocked / remainingLockTimeSeconds | yes | |
 | 관리자 e2e 실권한 경로 | public | AdminSecurityE2ETest | e2e | superAdminToken / HttpStatus.CREATED | yes | |
 | 트랜잭션 매니저 명시 규약(main 리플렉션·통합·e2e 스펙 소스 스캔) | 3 | TransactionManagerConventionTest | unit | transactionManager / isNotProxyable / transactionManagerRef / BARE_TRANSACTIONAL | yes | |
+| JDBC 리포지토리 형태 | 3 | JdbcRepositoryConventionTest | unit | JR-3 / JR-5 | yes | |
+| Product JDBC 리포지토리 실제 DB 실행 | 3 | ProductJdbcRepositoryIntegrationTest | integration | findAllProductIdByCategoryId | yes | |
+| Note JDBC 리포지토리 실제 DB 실행 | internal | NoteJdbcRepositoryIntegrationTest | integration | countByTitle | yes | |
+| Sample JDBC 리포지토리 실제 DB 실행 | batch | SampleJdbcRepositoryIntegrationTest | integration | updateAllStatusByIdIn | yes | |
 | @Async 자기 호출 금지 | public internal | AsyncSelfInvocationConventionTest | unit | selfCalls / isHidden / shouldNotBeEmpty | yes | |
 | @Async 실제 비동기(Spring 컨텍스트) | public internal | ExampleAsyncProxyAsyncExecutionIntegrationTest | integration | CountDownLatch / eventually / COMPLETED | yes | |
 | Flyway 위치 바인딩 | public | FlywayPropertiesBindingTest | unit | NoUnboundElementsBindHandler / shouldContainExactly | yes | |
