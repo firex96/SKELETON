@@ -134,6 +134,8 @@
 | Product JDBC 리포지토리 실제 DB 실행 | 3 | ProductJdbcRepositoryIntegrationTest | integration | findAllProductIdByCategoryId | yes | |
 | Note JDBC 리포지토리 실제 DB 실행 | internal | NoteJdbcRepositoryIntegrationTest | integration | countByTitle | yes | |
 | Sample JDBC 리포지토리 실제 DB 실행 | batch | SampleJdbcRepositoryIntegrationTest | integration | updateAllStatusByIdIn | yes | |
+| 클라이언트 연동 문서 경로·응답 모양 | public | ClientDocsContractTest | unit | ENVELOPE_MARKERS / controllerRoutes / CD-3 | yes | |
+| OAuth2 응답 RFC 키·null 생략 | public | OAuth2AuthorizationControllerTest | integration | $.client_id / $.tokenType / containsString("error_uri") / "active":false | yes | |
 | @Async 자기 호출 금지 | public internal | AsyncSelfInvocationConventionTest | unit | selfCalls / isHidden / shouldNotBeEmpty | yes | |
 | @Async 실제 비동기(Spring 컨텍스트) | public internal | ExampleAsyncProxyAsyncExecutionIntegrationTest | integration | CountDownLatch / eventually / COMPLETED | yes | |
 | Flyway 위치 바인딩 | public | FlywayPropertiesBindingTest | unit | NoUnboundElementsBindHandler / shouldContainExactly | yes | |
