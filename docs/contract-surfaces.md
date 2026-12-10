@@ -131,7 +131,7 @@
 | 로그인 보호 집행 | public | AuthBizServiceLoginProtectionTest | unit | recordFailedAttempt / clearAttempts / AccountLockedException | yes | |
 | 로그인 보호 집행(HTTP) | public | LoginProtectionE2ETest | e2e | AUTH001 / isLocked / remainingLockTimeSeconds | yes | |
 | 관리자 e2e 실권한 경로 | public | AdminSecurityE2ETest | e2e | superAdminToken / HttpStatus.CREATED | yes | |
-| 트랜잭션 매니저 명시 규약 | 3 | TransactionManagerConventionTest | unit | transactionManager / isNotProxyable / transactionManagerRef | yes | |
+| 트랜잭션 매니저 명시 규약(main 리플렉션·통합·e2e 스펙 소스 스캔) | 3 | TransactionManagerConventionTest | unit | transactionManager / isNotProxyable / transactionManagerRef / BARE_TRANSACTIONAL | yes | |
 | @Async 자기 호출 금지 | public internal | AsyncSelfInvocationConventionTest | unit | selfCalls / isHidden / shouldNotBeEmpty | yes | |
 | @Async 실제 비동기(Spring 컨텍스트) | public internal | ExampleAsyncProxyAsyncExecutionIntegrationTest | integration | CountDownLatch / eventually / COMPLETED | yes | |
 | Flyway 위치 바인딩 | public | FlywayPropertiesBindingTest | unit | NoUnboundElementsBindHandler / shouldContainExactly | yes | |
@@ -183,3 +183,4 @@
 | introspect·revoke 토큰 소유(HTTP) | public | OAuth2AuthorizationE2ETest | e2e | form(otherId, otherSecret) / invalid_request | yes | |
 | 4xx 경고 로그는 응답 문장만(입력값·예외 없음) | public internal | GlobalExceptionHandlerTest | integration | assertWarnLogOmitsMarker / LEAK-MARKER / throwableProxy | yes | |
 | 4xx 경고 로그는 응답 문장만(입력값·예외 없음) — batch | batch | GlobalExceptionHandlerTest | unit | LEAK-MARKER / throwableProxy | yes | |
+| 통합 스펙 테스트 트랜잭션은 최상위 컨테이너 단위(Given 쓰기 롤백) | 3 | TestTransactionLifecycleIntegrationTest | integration | TestTransaction.isFlaggedForRollback / afterSpec / countOf(marker) shouldBe 0 | yes | |
