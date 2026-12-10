@@ -66,6 +66,7 @@
 | TransactionManagerConventionTest | src/test/unit/kotlin/<BASE>/convention/TransactionManagerConventionTest.kt | 3 | full | |
 | JdbcRepositoryConventionTest | src/test/unit/kotlin/<BASE>/convention/JdbcRepositoryConventionTest.kt | 3 | full | |
 | PersistenceNamingConventionTest | src/test/unit/kotlin/<BASE>/convention/PersistenceNamingConventionTest.kt | 3 | full | |
+| ExceptionConventionTest | src/test/unit/kotlin/<BASE>/convention/ExceptionConventionTest.kt | 3 | full | |
 | SoftDeletableExampleJpaEntity | persistence/jpa/entity/main/SoftDeletableExampleJpaEntity.kt | public internal | full | |
 | MapStructConstructorMappingTest | src/test/unit/kotlin/<BASE>/mapper/MapStructConstructorMappingTest.kt | 3 | full | |
 | KotestProjectConfig(integration) | src/test/integration/kotlin/<BASE>/config/KotestIntegrationProjectConfig.kt@extensions | 3 | props | |
@@ -139,6 +140,9 @@
 | Sample JDBC 리포지토리 실제 DB 실행 | batch | SampleJdbcRepositoryIntegrationTest | integration | updateAllStatusByIdIn | yes | |
 | Permission JDBC 리포지토리 실제 DB 실행(사용자 권한 — 만료 그룹 제외·중복 없음) | public | PermissionJdbcRepositoryIntegrationTest | integration | findAllByUserId / jdbc-expired | yes | |
 | 영속 계층 메서드 명명·JPA 클래스 접미사 | 3 | PersistenceNamingConventionTest | unit | PN-1 / PN-5 / PN-6 | yes | |
+| 업무 예외 상속·JDK 예외 핸들러 금지 | 3 | ExceptionConventionTest | unit | EX-1 / EX-3 / JDK_STATUS_EXCEPTIONS | yes | |
+| 토큰 엔드포인트 필수 파라미터 누락은 invalid_request | public | OAuth2AuthorizationE2ETest | e2e | 필수 파라미터가 없거나 비면 | yes | |
+| 비밀번호 BCrypt 72바이트 — 가입·변경 400, 잘림 일치 로그인 401 | public | PasswordByteLengthIntegrationTest | integration | 잘림 일치 금지 / NOT_VALID_ERROR | yes | |
 | 클라이언트 연동 문서 경로·응답 모양 | public | ClientDocsContractTest | unit | ENVELOPE_MARKERS / controllerRoutes / CD-3 | yes | |
 | OAuth2 응답 RFC 키·null 생략 | public | OAuth2AuthorizationControllerTest | integration | $.client_id / $.tokenType / containsString("error_uri") / "active":false | yes | |
 | @Async 자기 호출 금지 | public internal | AsyncSelfInvocationConventionTest | unit | selfCalls / isHidden / shouldNotBeEmpty | yes | |
