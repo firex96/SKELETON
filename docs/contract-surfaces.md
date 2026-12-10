@@ -173,3 +173,11 @@
 | DDL 콜레이션(utf8mb4_0900_ai_ci — 새 DB 의 테이블·문자열 컬럼 전부) | public batch | MysqlSchemaInitializationIntegrationTest | integration | utf8mb4_0900_ai_ci / table_collation / collation_name | yes | |
 | 파일당 최상위 클래스 하나(1 Class per 1 File) | 3 | OneClassPerFileConventionTest | unit | countableDeclarations / OC-1 violation / shouldBeEmpty | yes | |
 | 데모 템플릿 ↔ API 계약(응답 필드·경로·요청 본문·이스케이프) | public | DemoTemplateContractTest | unit | JsonProperty / RequestMapping / RequestBody / unescapedInterpolations / inlineHandlerInterpolations / shouldBeEmpty | yes | |
+| 소셜 콜백 로그인 처리 실패는 콜백 페이지 리다이렉트(미연동·4xx·고정 문장, 세션·2차 인증 대기 없음) | public | SocialBrowserLoginIntegrationTest | integration | assertFailureRedirect / ERROR_NOT_LINKED / ERROR_LOGIN_FAILED | yes | |
+| 소셜 콜백 예상하지 못한 오류는 server_error 리다이렉트 | public | SocialAuthControllerTest | integration | ERROR_SERVER / DESCRIPTION_SERVER | yes | |
+| 감사 로그 컬럼 길이 자르기(서로게이트 쌍 보존) | public | AuditLogLengthIntegrationTest | integration | saveAndReload / LengthCase / repeat(499) | yes | |
+| 긴 로그인 ID 실패도 401·실패 감사와 실패 기록 보존 | public | LoginAuditE2ETest | e2e | getCurrentAttempts / loginId.take(100) | yes | |
+| introspect·revoke 는 인증된 클라이언트의 토큰만 | public | OAuth2AuthorizationBizServiceTokenOwnershipTest | unit | ERROR_INVALID_REQUEST / revokeAccessTokensByRefreshTokenId / introspectToken | yes | |
+| introspect·revoke 토큰 소유(HTTP) | public | OAuth2AuthorizationE2ETest | e2e | form(otherId, otherSecret) / invalid_request | yes | |
+| 4xx 경고 로그는 응답 문장만(입력값·예외 없음) | public internal | GlobalExceptionHandlerTest | integration | assertWarnLogOmitsMarker / LEAK-MARKER / throwableProxy | yes | |
+| 4xx 경고 로그는 응답 문장만(입력값·예외 없음) — batch | batch | GlobalExceptionHandlerTest | unit | LEAK-MARKER / throwableProxy | yes | |
