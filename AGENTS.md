@@ -72,7 +72,7 @@ Kotlin 3종(`public-api` / `internal-api` / `batch`)은 같은 규약을 **각�
 - 「미결 항목 처리」 절 — 3곳 동일 (스켈레톤 밖 파생 레포까지 포함하면 더 넓다)
 - 테스트 3분류(`src/test/unit` · `src/test/integration` · `src/test/e2e`)와 Gradle task 구성
 - `util/` · `config/` · `exception/` 의 공통 클래스, `StringEnum`/`AbstractStringEnumConverter` 패턴
-- 각 레포 `.claude/rules/conventions.md` 의 「데이터베이스」「타입 선언」 두 절과 「환경 설정」 아래 「설정값·비밀값 규약」 하위 절 — 3곳 동일 (`section` 표면)
+- 각 레포 `.claude/rules/conventions.md` 의 「데이터베이스」「타입 선언」「명명」 세 절과 「환경 설정」 아래 「설정값·비밀값 규약」 하위 절 — 3곳 동일 (`section` 표면)
 - `config/MapstructConfiguration.kt`(`unmappedTargetPolicy = ERROR`) — 3곳 동일 (`full` 표면)
 - `exception/` 의 `CodedException.kt`·`ClientBadRequestException.kt`·`ItemNotFoundException.kt`·`InvalidRequestParameterException.kt`·`ApiCallException.kt` — public·internal 2곳 동일 (`full` 표면. batch 는 `ErrorCode`·응답 모델 모양이 달라 규약만 같다)
 
@@ -149,6 +149,7 @@ Kotlin 3종(`public-api` / `internal-api` / `batch`)은 같은 규약을 **각�
 | **enum 패키지** | `enums/` | `...enums.SampleStatus` | `enum/` (Java 예약어 — MapStruct 빌드 실패) |
 
 - 클래스 접미사: `~~~Dto` / `~~~Model` / `~~~JpaEntity` / `~~~JdbcEntity` / `~~~JpaRepository` / `~~~JdbcRepository` / `~~~JpaEntityService` / `~~~JdbcEntityService` / `~~~BizService` / `~~~MappingService` / `~~~Client` / `~~~Mapper` / `~~~Configuration`. 맨 `Service` 접미사는 쓰지 않는다.
+- **조회 메서드 이름은 반환과 계층이 정한다** — 반환이 컬렉션(`Iterable`, `ResponseEntity` 는 벗겨 판정)이면 `findAll…`·`getAll…`(전 계층, 뒤 명사 단수), 아니면 `All` 없음. 영속 계층 접두어는 리포지토리 `find`·`findAll`·`count`·`exists`, EntityService `get`·`getAll`·`count`·`exists`. `persistence.jpa` 클래스는 `~JpaEntity`·`~JpaRepository`·`~JpaEntityService`. 검출 `PersistenceNamingConventionTest`(3레포).
 - **약어 금지** — 역할 코드·Enum 값·상수는 풀네임(`ADMINISTRATOR`, `TEAM_LEADER`).
 
 ### 구조

@@ -48,6 +48,7 @@
 | conventions 설정값·비밀값 규약 | .claude/rules/conventions.md#설정값·비밀값 규약 | 3 | section | |
 | conventions 데이터베이스 | .claude/rules/conventions.md#데이터베이스 | 3 | section | |
 | conventions 타입 선언 | .claude/rules/conventions.md#타입 선언 | 3 | section | |
+| conventions 명명 | .claude/rules/conventions.md#명명 | 3 | section | |
 | UnresolvedPlaceholderGuard | config/UnresolvedPlaceholderGuard.kt | 3 | full | |
 | MapstructConfiguration | config/MapstructConfiguration.kt | 3 | full | |
 | CodedException | exception/CodedException.kt | public internal | full | |
@@ -64,6 +65,8 @@
 | OneClassPerFileConventionTest | src/test/unit/kotlin/<BASE>/convention/OneClassPerFileConventionTest.kt | 3 | full | |
 | TransactionManagerConventionTest | src/test/unit/kotlin/<BASE>/convention/TransactionManagerConventionTest.kt | 3 | full | |
 | JdbcRepositoryConventionTest | src/test/unit/kotlin/<BASE>/convention/JdbcRepositoryConventionTest.kt | 3 | full | |
+| PersistenceNamingConventionTest | src/test/unit/kotlin/<BASE>/convention/PersistenceNamingConventionTest.kt | 3 | full | |
+| SoftDeletableExampleJpaEntity | persistence/jpa/entity/main/SoftDeletableExampleJpaEntity.kt | public internal | full | |
 | MapStructConstructorMappingTest | src/test/unit/kotlin/<BASE>/mapper/MapStructConstructorMappingTest.kt | 3 | full | |
 | KotestProjectConfig(integration) | src/test/integration/kotlin/<BASE>/config/KotestIntegrationProjectConfig.kt@extensions | 3 | props | |
 | KotestProjectConfig(e2e) | src/test/e2e/kotlin/<BASE>/config/KotestE2eProjectConfig.kt@extensions | public internal | props | |
@@ -134,6 +137,8 @@
 | Product JDBC 리포지토리 실제 DB 실행 | 3 | ProductJdbcRepositoryIntegrationTest | integration | findAllProductIdByCategoryId | yes | |
 | Note JDBC 리포지토리 실제 DB 실행 | internal | NoteJdbcRepositoryIntegrationTest | integration | countByTitle | yes | |
 | Sample JDBC 리포지토리 실제 DB 실행 | batch | SampleJdbcRepositoryIntegrationTest | integration | updateAllStatusByIdIn | yes | |
+| Permission JDBC 리포지토리 실제 DB 실행(사용자 권한 — 만료 그룹 제외·중복 없음) | public | PermissionJdbcRepositoryIntegrationTest | integration | findAllByUserId / jdbc-expired | yes | |
+| 영속 계층 메서드 명명·JPA 클래스 접미사 | 3 | PersistenceNamingConventionTest | unit | PN-1 / PN-5 / PN-6 | yes | |
 | 클라이언트 연동 문서 경로·응답 모양 | public | ClientDocsContractTest | unit | ENVELOPE_MARKERS / controllerRoutes / CD-3 | yes | |
 | OAuth2 응답 RFC 키·null 생략 | public | OAuth2AuthorizationControllerTest | integration | $.client_id / $.tokenType / containsString("error_uri") / "active":false | yes | |
 | @Async 자기 호출 금지 | public internal | AsyncSelfInvocationConventionTest | unit | selfCalls / isHidden / shouldNotBeEmpty | yes | |
@@ -170,7 +175,7 @@
 | 인증 완료 지점(카운터 정리 여부·소셜 여부로 성공 감사 선택) | public | LoginCompletionBizServiceTest | unit | logSocialLoginSuccess / logLoginSuccess / clearAttempts = false | yes | |
 | 읽지 못하는 세션 캐시는 DB 로 다시 읽음(배포 전 형식) | public | SessionCacheRevocationTest | unit | SR-L / redisTemplate.delete("session:{s1}") | yes | |
 | Job 재실행 멱등 | batch | SampleJobRerunIntegrationTest | integration | readCount / writeCount / processedAt | yes | |
-| 미해석 플레이스홀더 fail-fast | 3 | UnresolvedPlaceholderGuardTest | unit | Config resource / findUnresolved / IllegalStateException | yes | |
+| 미해석 플레이스홀더 fail-fast | 3 | UnresolvedPlaceholderGuardTest | unit | Config resource / findAllUnresolved / IllegalStateException | yes | |
 | 미해석 플레이스홀더 fail-fast 기동 경로(spring.factories) | 3 | UnresolvedPlaceholderGuardBootIntegrationTest | integration | SpringApplication / guardprobe / no-such-secret-for-guard-probe | yes | |
 | 서비스 접미사 규약 | 3 | ServiceNamingConventionTest | unit | BizService / MappingService / EntityService | yes | |
 | 계층 규약(컨트롤러·매핑·BizService·EntityService 경계) | 3 | LayeringConventionTest | unit | constructorParameterTypes / classifierNames / HTTP_WRAPPERS | yes | |
