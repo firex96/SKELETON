@@ -63,6 +63,8 @@
 | ServiceNamingConventionTest | src/test/unit/kotlin/<BASE>/convention/ServiceNamingConventionTest.kt | 3 | full | |
 | LayeringConventionTest | src/test/unit/kotlin/<BASE>/convention/LayeringConventionTest.kt | 3 | full | |
 | OneClassPerFileConventionTest | src/test/unit/kotlin/<BASE>/convention/OneClassPerFileConventionTest.kt | 3 | full | |
+| TransactionManagerConventionTest | src/test/unit/kotlin/<BASE>/convention/TransactionManagerConventionTest.kt | 3 | full | |
+| MapStructConstructorMappingTest | src/test/unit/kotlin/<BASE>/mapper/MapStructConstructorMappingTest.kt | 3 | full | |
 | KotestProjectConfig(integration) | src/test/integration/kotlin/<BASE>/config/KotestIntegrationProjectConfig.kt@extensions | 3 | props | |
 | KotestProjectConfig(e2e) | src/test/e2e/kotlin/<BASE>/config/KotestE2eProjectConfig.kt@extensions | public internal | props | |
 | 공통 테스트 의존성 버전 | build.gradle.kts@com.ninja-squad:springmockk,io.mockk:mockk,io.kotest:kotest-runner-junit5,io.kotest:kotest-extensions-spring,io.github.classgraph:classgraph | 3 | deps | |
