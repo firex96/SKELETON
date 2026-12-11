@@ -59,6 +59,10 @@
 | ErrorReason | handler/ErrorReason.kt | public internal | full | |
 | AbstractBlankStringEnumConverter | converter/AbstractBlankStringEnumConverter.kt | 3 | full | |
 | AbstractDefaultStringEnumConverter | converter/AbstractDefaultStringEnumConverter.kt | 3 | full | |
+| StringEnumReadingConverterFactory | converter/StringEnumReadingConverterFactory.kt | 3 | full | |
+| StringEnumWritingConverter | converter/StringEnumWritingConverter.kt | 3 | full | |
+| StringEnumReadingConverterFactoryTest | src/test/unit/kotlin/<BASE>/converter/StringEnumReadingConverterFactoryTest.kt | 3 | full | |
+| StringEnumFixture | src/test/unit/kotlin/<BASE>/enums/StringEnumFixture.kt | 3 | full | |
 | KotestProjectConfig(unit) | src/test/unit/kotlin/<BASE>/config/KotestUnitProjectConfig.kt@extensions | 3 | props | |
 | ServiceNamingConventionTest | src/test/unit/kotlin/<BASE>/convention/ServiceNamingConventionTest.kt | 3 | full | |
 | LayeringConventionTest | src/test/unit/kotlin/<BASE>/convention/LayeringConventionTest.kt | 3 | full | |
@@ -141,6 +145,9 @@
 | Permission JDBC 리포지토리 실제 DB 실행(사용자 권한 — 만료 그룹 제외·중복 없음) | public | PermissionJdbcRepositoryIntegrationTest | integration | findAllByUserId / jdbc-expired | yes | |
 | 영속 계층 메서드 명명·JPA 클래스 접미사 | 3 | PersistenceNamingConventionTest | unit | PN-1 / PN-5 / PN-6 | yes | |
 | 업무 예외 상속·JDK 예외 핸들러 금지 | 3 | ExceptionConventionTest | unit | EX-1 / EX-3 / JDK_STATUS_EXCEPTIONS | yes | |
+| JDBC StringEnum 은 value 로 읽는다(공용 팩토리) | 3 | StringEnumReadingConverterFactoryTest | unit | convert("first-value") / shouldThrow<IllegalArgumentException> | yes | |
+| JDBC StringEnum 읽기 팩토리 설정 등록 | public internal | MainJdbcConfigurationConversionsTest | unit | hasCustomReadTarget / registerConvertersIn | yes | |
+| JDBC StringEnum 읽기 팩토리 설정 등록 | batch | BatchJdbcConfigurationConversionsTest | unit | hasCustomReadTarget / registerConvertersIn | yes | |
 | 토큰 엔드포인트 필수 파라미터 누락은 invalid_request | public | OAuth2AuthorizationE2ETest | e2e | 필수 파라미터가 없거나 비면 | yes | |
 | 비밀번호 BCrypt 72바이트 — 가입·변경 400, 잘림 일치 로그인 401 | public | PasswordByteLengthIntegrationTest | integration | 잘림 일치 금지 / NOT_VALID_ERROR | yes | |
 | 클라이언트 연동 문서 경로·응답 모양 | public | ClientDocsContractTest | unit | ENVELOPE_MARKERS / controllerRoutes / CD-3 | yes | |
