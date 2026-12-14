@@ -12,7 +12,7 @@ Codex 와 Antigravity 가 읽는 **SKELETON 워크스페이스 진입 지침**�
 
 **관리 대상 = 레포명에 `skeleton` 이 붙은 레포.** 새 스켈레톤 레포가 생기면 `CLAUDE.md`·`AGENTS.md`·`README.md` 의 관리 대상과 `.claude/settings.json` 의 `additionalDirectories`, 크로스리뷰 대상 `.claude/cross-review-siblings` 에 함께 등록한다.
 
-> 현재 관리 범위는 **Kotlin 3종 + ASP.NET Core 1종**(`asp-net-core-skeleton`)이다. asp-net-core 작업은 당분간 그 레포에서 직접 진행하고, 이 워크스페이스는 등록·크로스리뷰 대상 연결까지만 맡는다. `svelte-frontend-skeleton`(이 워크스페이스에 없음)은 **유보** 상태이며, 사유·복귀 조건은 [`docs/deferred-scope.md`](docs/deferred-scope.md) 에 있다.
+> 현재 관리 범위는 **Kotlin 3종 + ASP.NET Core 1종 + 독립 SPA 2종**이다. asp-net-core 작업은 당분간 그 레포에서 직접 진행하고, 이 워크스페이스는 등록·크로스리뷰 대상 연결까지만 맡는다. Vue와 Svelte는 [로컬 형제 등록](docs/deferred-scope.md) 기준을 따른다.
 
 ### 스켈레톤이 일반 서비스 레포와 다른 점 (모든 판단의 전제)
 
@@ -30,7 +30,9 @@ Codex 와 Antigravity 가 읽는 **SKELETON 워크스페이스 진입 지침**�
 ├── spring-boot-public-api-skeleton/              ← 형제 (Kotlin 2.3 / Spring Boot 4.1 / JDK21, 대외 API)
 ├── spring-boot-internal-api-skeleton/            ← 형제 (Kotlin 2.3 / Spring Boot 4.1 / JDK21, 내부 API)
 ├── spring-batch-skeleton/                        ← 형제 (Kotlin 2.3 / Spring Boot 4.1 / Spring Batch 6 / Quartz)
-└── asp-net-core-skeleton/                        ← 형제 (.NET · ASP.NET Core + SPA, `dotnet new` 템플릿)
+├── asp-net-core-skeleton/                        ← 형제 (.NET · ASP.NET Core + SPA, `dotnet new` 템플릿)
+├── vue-frontend-skeleton/                       ← Vue 3 · Nuxt 4
+└── svelte-frontend-skeleton/                    ← Svelte 5 · SvelteKit
 ```
 
 ### 에이전트 실행 경로
@@ -123,6 +125,7 @@ Kotlin 3종(`public-api` / `internal-api` / `batch`)은 같은 규약을 **각�
 | Kotlin 전체 | `./gradlew check` — `ktlint + test + integrationTest` (3종 공통) |
 | Kotlin e2e | `./gradlew e2eTest` — public-api·internal-api, `docker compose up -d` 선행, `check` 에 묶지 않는다 |
 | .NET | `dotnet build AspNetCoreSkeletonApplication.slnx` → `dotnet test --solution AspNetCoreSkeletonApplication.slnx` (IntegrationTests 는 **Docker 필요**) |
+| 독립 Vue·Svelte SPA | 각 형제에서 Node 24·pnpm 12.15.0으로 `pnpm install --frozen-lockfile` → `pnpm exec playwright install chromium` → `pnpm verify` → `pnpm build:prod` → 전용 local public-api에서 `pnpm test:e2e`. SKELETON에서 `bash scripts/frontend-contracts.sh` |
 | .NET SPA | 바꾼 `src/spa/<클라이언트>` 에서 `npm ci && npm run build && npm test` (Angular 는 `npm test -- --watch=false`) |
 | .NET 템플릿 | 템플릿 조건 주석·`.template.config` 를 바꿨으면 custom hive 로 `dotnet new install . --debug:custom-hive <임시>` → `dotnet new aspnet-spa-skeleton …` 실생성 확인 |
 
@@ -165,6 +168,10 @@ Kotlin 3종(`public-api` / `internal-api` / `batch`)은 같은 규약을 **각�
 - **JDBC 리포지토리** — 형태는 실행 주체가 정한다 — Spring Data JDBC 는 `interface ~JdbcRepository : CrudRepository<~JdbcEntity, Long>`, `NamedParameterJdbcOperations` 는 `@Repository` class + `@Qualifier`(primary 도). SQL 은 리포지토리에만(바인드 대문자 스네이크), `~JdbcEntity` 는 인터페이스 매핑 대상에만. 검출 `JdbcRepositoryConventionTest`(3레포).
 - **String Enum** — `StringEnum` 인터페이스 + `AbstractStringEnumConverter`(JPA) + `StringEnumUtil.fromValue()`. JDBC 는 `StringEnumReadingConverterFactory`(읽기)·`StringEnumWritingConverter`(쓰기)를 `jdbcCustomConversions()` 에 한 번 등록하고 enum 마다 변환기를 만들지 않는다.
 - **예외** — 업무 예외는 `CodedException` 을 상속하고 HTTP 상태·구분 코드는 `ErrorCode` 하나가 정한다. 핸들러는 `CodedException` 하나로 받고, 응답 본문 모양이나 노출 정책이 다른 예외만 전용 핸들러를 둔다(batch `InvalidJobParameterException`). 오류 응답의 문구 필드(public·internal `reason`·`resultMessage`, batch `message`·`details`)에는 사용자에게 보여도 되는 문장만 싣는다 — 업무 예외 4xx 는 예외 메시지(하위 예외·외부 응답 문구를 합치지 않는다), 검증 실패는 필드별 검증 메시지, 그 밖은 고정 문장이고 내부 상세는 로그에 남긴다. 전용 핸들러가 없는 프레임워크 예외(Spring `ErrorResponse`, asp 상태 코드 응답)는 그 HTTP 상태와 그 상태의 코드로 응답하고, 코드가 없는 상태는 4xx 400·5xx 500 코드와 그 상태로 낮춘다 — 상태와 코드가 어긋난 응답은 없다. batch 실행 조회는 `requireJobExecution` 으로만 한다. 스택 공통 코드는 [`docs/error-codes.md`](docs/error-codes.md) 가 정본이다. JDK `IllegalArgumentException`·`NoSuchElementException`·`IllegalStateException` 으로 응답 상태를 정하지 않는다(전용 핸들러 없음 — 500). 검출 `ErrorCodeContractTest`·`ExceptionConventionTest`(3레포)·`ErrorResponseContractIntegrationTest`·`FrameworkStatusResponseIntegrationTest`(public·internal)·`JobExecutionLookupConventionTest`(batch)·`scripts/error-code-parity.sh`.
+
+### 독립 SPA
+
+Vue와 Svelte는 public-api에 연결한다. 각 형제의 `CLAUDE.md`와 `.claude/rules/conventions.md`를 따르고 공통 계약을 양쪽에 함께 반영한다. `scripts/frontend-contracts.sh`는 공통 소스·문서와 테스트 ID를 대조한다. 실제 통과 여부는 각 테스트 결과로 확인한다.
 
 ### .NET (asp-net-core-skeleton)
 
@@ -310,7 +317,7 @@ Kotlin 3종(`public-api` / `internal-api` / `batch`)은 같은 규약을 **각�
 - **main 의 PASS 가 R2/R3 의 FAIL 을 덮지 못한다.**
 - entry point 는 글로벌 `/cross-review` 계약(`~/.claude/skills/cross-review/SKILL.md`) + 이 레포의 `.claude/scripts/cr-checkpoint3.sh`(③ attestation). 전용 entry point 를 따로 두지 않는다.
 
-**4-체크포인트**: ①설계 계획(R2+R3) → ②설계 산출물(R1+R2+R3) → ③구현 계획(R2+R3) → ④구현 산출물 코드·보안(R1+R2+R3)/런타임(R1 결정적 검증, R3 보조). **UI 산출물(목업)은 asp-net-core SPA 화면을 바꾸는 작업에서만 ② 에 포함한다** — Kotlin 3종에는 UI 가 없다. 상세·티어링·폴백은 `CROSS-REVIEW.md`.
+**4-체크포인트**: ①설계 계획(R2+R3) → ②설계 산출물(R1+R2+R3) → ③구현 계획(R2+R3) → ④구현 산출물 코드·보안(R1+R2+R3)/런타임(R1 결정적 검증, R3 보조). **UI 산출물(목업)은 Vue·Svelte 또는 asp-net-core SPA 화면을 바꾸는 작업에서만 ② 에 포함한다** — Kotlin 3종에는 UI 가 없다. 상세·티어링·폴백은 `CROSS-REVIEW.md`.
 
 ## 공통 제약
 

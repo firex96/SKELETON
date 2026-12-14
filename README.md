@@ -6,7 +6,7 @@
 
 관리 대상 판정 기준은 단순합니다: **레포명에 `skeleton` 이 붙은 레포.** 새 스켈레톤 레포가 생기면 아래 표, [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md), `.claude/settings.json` 의 `additionalDirectories`, `.claude/cross-review-siblings`, `.gitignore` 에 함께 등록합니다.
 
-> **현재 범위는 Kotlin 3종 + ASP.NET Core 1종입니다.** asp-net-core 작업은 당분간 그 레포에서 직접 진행하고, 이 워크스페이스는 등록·크로스리뷰 대상 연결까지만 맡습니다. `svelte-frontend-skeleton`(이 워크스페이스에 없음)은 **유보** 상태이며, 사유와 복귀 조건은 [`docs/deferred-scope.md`](docs/deferred-scope.md) 에 있습니다. 레포가 형제 위치에 있더라도 이 워크스페이스의 관리·리뷰 범위에서만 빠진 것입니다.
+> **현재 범위는 Kotlin 3종 + ASP.NET Core 1종 + 독립 SPA 2종입니다.** asp-net-core 작업은 당분간 그 레포에서 직접 진행하고, 이 워크스페이스는 등록·크로스리뷰 대상 연결까지만 맡습니다. Vue와 Svelte는 [로컬 형제 등록](docs/deferred-scope.md) 기준을 따릅니다.
 
 ## 관리 대상 스켈레톤
 
@@ -16,6 +16,8 @@
 | `spring-boot-internal-api-skeleton` | 동일 | 내부 API 템플릿 |
 | `spring-batch-skeleton` | Kotlin 2.3, Spring Boot 4.1, Spring Batch 6.0, Quartz 2.5, Multi-DataSource | 배치 템플릿 |
 | `asp-net-core-skeleton` | .NET · ASP.NET Core, EF Core, Quartz.NET, SPA(Angular 기본·선택형), `dotnet new` 템플릿 | 웹 앱(Server·InternalApi·Batch) + SPA 템플릿 |
+| `vue-frontend-skeleton` | Vue 3 · Nuxt 4 | public-api 연동 SPA |
+| `svelte-frontend-skeleton` | Svelte 5 · SvelteKit | public-api 연동 SPA |
 
 ## 스켈레톤을 다룰 때의 전제
 
@@ -37,7 +39,7 @@
 
 ## 프로젝트 구조 (표준 레이아웃)
 
-다섯 레포를 **동일한 부모 폴더 아래 형제로** 배치합니다. 부모 폴더 이름은 자유 (예: `Git`, `work`, `code`).
+일곱 레포를 **동일한 부모 폴더 아래 형제로** 배치합니다. 부모 폴더 이름은 자유 (예: `Git`, `work`, `code`).
 
 ```
 <any-parent>/
@@ -59,7 +61,9 @@
 ├── spring-boot-public-api-skeleton/              ← 별도 git 레포 (이 레포에서 .gitignore 됨)
 ├── spring-boot-internal-api-skeleton/            ← 별도 git 레포
 ├── spring-batch-skeleton/                        ← 별도 git 레포
-└── asp-net-core-skeleton/                        ← 별도 git 레포
+├── asp-net-core-skeleton/                        ← 별도 git 레포
+├── vue-frontend-skeleton/                       ← Vue 3 · Nuxt 4
+└── svelte-frontend-skeleton/                    ← Svelte 5 · SvelteKit
 ```
 
 각 레포는 독립적이며 자기 git 히스토리를 갖습니다. Claude Code 는 `SKELETON/.claude/settings.json` 의 `permissions.additionalDirectories` 에 **상대경로**(`../*-skeleton`)로 등록되어 있어, 이 레이아웃을 따라야 모든 머신에서 동일하게 동작합니다.
@@ -68,7 +72,7 @@
 
 ## Workspace Setup
 
-신규 머신 또는 합류자 셋업 — **다섯 레포가 같은 부모 폴더의 형제가 되도록** clone:
+신규 머신 또는 합류자 셋업 — **일곱 레포가 같은 부모 폴더의 형제가 되도록** 준비합니다.
 
 ```bash
 # 부모 폴더는 어디든 무방 (예시: ~/Source/Git)
@@ -83,13 +87,16 @@ git clone https://github.com/firex96/spring-boot-internal-api-skeleton.git
 git clone https://github.com/firex96/spring-batch-skeleton.git
 git clone https://github.com/firex96/asp-net-core-skeleton.git   # 원격에 첫 푸시가 된 뒤 유효
 
-# 3) 검증 — 다섯 폴더가 형제로 보여야 함
-ls -d SKELETON spring-*-skeleton asp-net-core-skeleton
+# 독립 SPA 두 저장소는 로컬 소스에서 형제 폴더로 준비합니다.
+# 3) 검증 — 전체 구성은 메타 포함 일곱 폴더입니다.
+ls -d SKELETON spring-*-skeleton asp-net-core-skeleton *-frontend-skeleton
 ```
 
 clone 후 첫 Claude Code 세션에서 `additionalDirectories` 가 정상 해석되는지 한 번 확인하세요(형제 레포의 파일 Read 시도).
 
 ## 빌드·검증 명령
+
+독립 SPA는 각 형제 README의 시작 절차를 따르고 `pnpm verify`, `pnpm build:prod`, 전용 local public-api에서 `pnpm test:e2e`를 실행합니다. 이 워크스페이스에서 `bash scripts/frontend-contracts.sh`로 두 구현을 대조합니다.
 
 변경한 레포만 실행합니다. 단 **규약 전파 변경은 반영한 레포를 전부** 실행합니다.
 
@@ -125,7 +132,7 @@ cd ../asp-net-core-skeleton             && dotnet build AspNetCoreSkeletonApplic
 | `plans/ing/{slug}/` | **진행 중** 작업의 기획·구현·검증 산출물. 새 작업은 여기서 시작하고, 게이트 명령도 이 경로를 인자로 받습니다 (`/cross-review ing/{slug}`) |
 | `plans/done/{slug}/` | **완료** 작업. 검증 리포트가 있고 · 관련 커밋이 대상 브랜치에 들어갔고 · 미결 항목이 없거나 티켓으로 이관됐을 때 `git mv` 로 옮기며, `docs/`·루트 지침의 링크를 같은 커밋에서 갱신합니다 (이동한 문서 내부의 옛 경로는 기록으로 둡니다) |
 | [`docs/error-codes.md`](docs/error-codes.md) | 스택 공통 오류 코드표(정본) — public·internal·asp 가 같은 이름·status·구분 코드·제목을 쓴다. 대조는 `bash scripts/error-code-parity.sh` |
-| [`docs/deferred-scope.md`](docs/deferred-scope.md) | 관리 범위에서 유보한 스켈레톤 — 사유·확인된 사실·복귀 조건 |
+| [`docs/deferred-scope.md`](docs/deferred-scope.md) | 독립 SPA의 로컬 등록과 검증 범위 |
 | [`docs/mapstruct-kotlin-constructor-mapping.md`](docs/mapstruct-kotlin-constructor-mapping.md) | MapStruct × Kotlin data class — `val` 이 조용히 비는 조건(전부 기본값 → no-arg 생성자), 규약, 검출 테스트 |
 | `docs/` | 안정적인 정책·아키텍처 문서 |
 

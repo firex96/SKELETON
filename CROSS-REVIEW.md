@@ -1,4 +1,4 @@
-# 크로스 리뷰 워크플로우 — SKELETON (스켈레톤 워크스페이스 — Kotlin 3레포 + ASP.NET Core 1레포)
+# 크로스 리뷰 워크플로우 — SKELETON (스켈레톤 워크스페이스 — Kotlin 3레포 + ASP.NET Core 1레포 + 독립 SPA 2레포)
 
 > Claude Code 가 작성·구현·결정적 검증을 담당하고 Codex 가 독립 승인 리뷰를 수행한다.
 > Antigravity 는 계획·설계·코드 승인 리뷰와 **읽기 전용 실패 시나리오 생성자·Major/Critical finding 의 인접 결함 탐색자**로 사용한다.
@@ -18,7 +18,7 @@
   ```
   통과 조건은 `plan`·`design` 이 마지막 비공백 줄 `DECISION: Approve`, `code` 가 `VERDICT: PASS` 이며, 요약 줄의 `CR-GATE-RESULT: APPROVED` 로 판정한다. **`status=OK` 는 실행 형식이 정상이라는 뜻일 뿐 승인이 아니다.** 이 명령이 문서에 없으면 ① 에서 「게이트 명령이 정본과 불일치」로 blocking 된다.
 - 리뷰어 binding 의 정본은 [`AGENTS.md`](AGENTS.md) 의 **Current binding** 표다 — R1=Claude(main) / R2=Codex / R3=Antigravity.
-- **④ code 게이트의 리뷰 대상에는 이 레포(`.`) 자신이 포함된다** — 형제 3레포 + SKELETON. 리뷰어가 확인해야 하는 **형제 스윕 근거**(`plans/ing/{slug}/구현_설계.md` 의 검색 패턴·대상 경로·hit별 판정)가 이 레포에 있기 때문이다. 다른 메타 워크스페이스는 `plans/` 를 코드 리뷰에서 배제할 수 있지만 SKELETON 은 반대로 간다 — 스윕 근거가 리뷰의 **필수 입력**이다. `.` 을 빼면 ④ 에서 "스윕 근거가 컨텍스트에 없다" 가 반복 blocking 된다.
+- **④ code 게이트의 리뷰 대상에는 이 레포(`.`) 자신이 포함된다** — 형제 6레포 + SKELETON. 리뷰어가 확인해야 하는 **형제 스윕 근거**(`plans/ing/{slug}/구현_설계.md` 의 검색 패턴·대상 경로·hit별 판정)가 이 레포에 있기 때문이다. 다른 메타 워크스페이스는 `plans/` 를 코드 리뷰에서 배제할 수 있지만 SKELETON 은 반대로 간다 — 스윕 근거가 리뷰의 **필수 입력**이다. `.` 을 빼면 ④ 에서 "스윕 근거가 컨텍스트에 없다" 가 반복 blocking 된다.
 
 ## Claude 검토 범위 대조
 
@@ -30,7 +30,7 @@ Python 3.9 이상과 공용 `~/.claude/scripts/cr-lane.sh`가 필요하다. 설�
 
 ## 이 레포 구성
 
-SKELETON — **워크스페이스 오케스트레이터**. 실제 코드는 형제 스켈레톤 3개(크로스리뷰 대상 해석은 `.claude/cross-review-siblings`):
+SKELETON — **워크스페이스 오케스트레이터**. 실제 코드는 형제 스켈레톤 6개(크로스리뷰 대상 해석은 `.claude/cross-review-siblings`):
 
 - `../spring-boot-public-api-skeleton` — Kotlin 2.3 / Spring Boot 4.1 / JDK21 (대외 API 템플릿)
 - `../spring-boot-internal-api-skeleton` — Kotlin 2.3 / Spring Boot 4.1 / JDK21 (내부 API 템플릿)
@@ -39,7 +39,7 @@ SKELETON — **워크스페이스 오케스트레이터**. 실제 코드는 형�
 
 관리 대상 판정 기준: **레포명에 `skeleton` 이 붙은 레포.** 산출물(설계 계획·기획서·테스트 시나리오·구현 설계·리뷰 이력·검증 리포트)은 진행 중이면 `plans/ing/{slug}/`, 완료되면 `plans/done/{slug}/` 에 누적(추적). 완료 판정과 이동 규칙은 [`CLAUDE.md`](CLAUDE.md) 「작업 산출물 위치」.
 
-> `svelte-frontend-skeleton` 은 **유보** 상태다(사유·복귀 조건: [`docs/deferred-scope.md`](docs/deferred-scope.md)). 크로스리뷰 대상이 아니다.
+- `../vue-frontend-skeleton`과 `../svelte-frontend-skeleton`은 public-api 연동 SPA다. 공통 변경은 두 저장소의 API·인증·테스트 계약을 대조한다.
 
 ## 스켈레톤 특유의 리뷰 전제 (다른 레포와 다른 부분)
 
@@ -56,7 +56,7 @@ SKELETON — **워크스페이스 오케스트레이터**. 실제 코드는 형�
 | 3 | **구현 계획** | 구현_설계(변경 파일·시그니처·DDL·**전파 계획**·테스트 계획) | **R2 + R3** (main 불참) | 양쪽 Approve → `cr-checkpoint3.sh` = `APPROVED` |
 | 4 | **구현 산출물** | ① 코드 ② 테스트 코드 | 코드·보안=**R1+R2+R3** / 런타임=**결정적 검증(R1)**, R3 는 보조 | 코드 리뷰 PASS + 결정적 검증 PASS + Major 이상 disposition |
 
-**UI 산출물(목업)은 asp-net-core SPA 화면을 바꾸는 작업에서만 ② 에 포함한다.** Kotlin 3종에는 UI 가 없다.
+**UI 산출물(목업)은 Vue·Svelte 또는 asp-net-core SPA 화면을 바꾸는 작업에서만 ② 에 포함한다.** Kotlin 3종에는 UI 가 없다.
 
 ## 왜 역할을 분리하는가
 
@@ -70,10 +70,10 @@ SKELETON — **워크스페이스 오케스트레이터**. 실제 코드는 형�
 구체적인 Major/Critical finding 이 확정되면, 수정 전에 같은 근본 원인·패턴·경계의 형제 지점을 찾는다.
 
 1. **결함 클래스를 한 줄로 명시한다.** "이 파일의 이 줄"이 아니라 "무엇이 무엇과 어긋나는 종류의 결함인가"로 적는다.
-2. **결정적으로 스윕한다.** 그 클래스에 대응하는 `rg` 패턴을 **형제 스켈레톤 3개 전부**에 적용하고, 검색 패턴·대상 경로·모든 hit 의 `수정/해당 없음/보류` 판단을 남긴다. 눈으로 훑어 "없는 것 같다"는 근거가 되지 않는다.
+2. **결정적으로 스윕한다.** 그 클래스에 대응하는 `rg` 패턴을 **해당 구현을 공유하는 모든 형제**에 적용하고, 검색 패턴·대상 경로·모든 hit 의 `수정/해당 없음/보류` 판단을 남긴다. 눈으로 훑어 "없는 것 같다"는 근거가 되지 않는다.
 3. **시드와 검증된 형제 지점을 한 패치로 수정**한 뒤 관련 테스트와 재리뷰를 실행한다.
 
-> **이 레포에서 스윕 범위는 기본이 Kotlin 3레포 전체다.** 결함 클래스가 언어와 무관하면(인가 누락·비밀값 폴백·계층 우회 등) asp-net-core 도 스윕한다. 스켈레톤은 규약을 복제 보유하므로, 한 레포에서 발견된 결함 클래스는 형제에도 있다고 가정하는 편이 사실에 가깝다. 규약 변경·보안 결함이면 이 스켈레톤에서 생성한 기존 파생 프로젝트까지 스윕 범위를 넓히고, 넓히지 않았다면 **그 사실과 사유**를 남긴다. 현재 파생 프로젝트는 없다(2026-12-10 사용자 확인) — 스윕 기록에 「대상 없음」을 적는다.
+> **Kotlin 변경은 Kotlin 3종, 독립 SPA 변경은 Vue·Svelte 양쪽을 스윕한다.** 결함 클래스가 언어와 무관하면(인가 누락·비밀값 폴백·계층 우회 등) ASP.NET Core를 포함해 해당 규약을 공유하는 스택도 스윕한다. 스켈레톤은 규약을 복제 보유하므로, 한 레포에서 발견된 결함 클래스는 형제에도 있다고 가정하는 편이 사실에 가깝다. 규약 변경·보안 결함이면 이 스켈레톤에서 생성한 기존 파생 프로젝트까지 스윕 범위를 넓히고, 넓히지 않았다면 **그 사실과 사유**를 남긴다. 현재 파생 프로젝트는 없다(2026-12-10 사용자 확인) — 스윕 기록에 「대상 없음」을 적는다.
 
 후보가 없다고 승인하지 않는다. 근거가 부족하면 리뷰어 결과는 `INCOMPLETE` 이며, main 의 결정적 스윕도 생략하지 않는다.
 
@@ -99,6 +99,7 @@ SKELETON — **워크스페이스 오케스트레이터**. 실제 코드는 형�
 | `spring-boot-internal-api-skeleton` | 동일 |
 | `spring-batch-skeleton` | `ktlintFormat` + `test` + `integrationTest`(Docker) + **Job 트리거** 확인(스케줄러 기동 후 수동 트리거)·멱등성 |
 | `asp-net-core-skeleton` | `dotnet build` + `dotnet test --solution`(IntegrationTests 는 Docker) + 바꾼 SPA `npm run build`·`npm test` + 변경 엔드포인트 확인 + 템플릿을 바꿨으면 custom hive 로 `dotnet new` 실생성 |
+| 독립 Vue·Svelte SPA | 각 형제에서 Node 24·pnpm 12.15.0으로 `pnpm install --frozen-lockfile` → `pnpm exec playwright install chromium` → `pnpm verify` → `pnpm build:prod` → 전용 local public-api에서 `pnpm test:e2e`. SKELETON에서 `bash scripts/frontend-contracts.sh` |
 
 추가 결정적 검증은 변경 표면에 따라 적용한다.
 

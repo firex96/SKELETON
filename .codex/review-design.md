@@ -2,11 +2,13 @@
 
 > 대상: `plans/ing/{slug}/` 산출물 — 기획서(레포별) · 테스트 시나리오 (진행 중 작업은 `plans/ing/`, 완료는 `plans/done/`).
 > 리뷰어 = **Claude + Codex + Antigravity (3중)**. 코드는 아직 없다 — 문서를 본다.
-> (현재 범위에 UI 스켈레톤이 없어 목업·디자인 시스템 산출물은 비활성이다.)
+> Vue·Svelte와 ASP.NET Core SPA 화면 변경 시 목업의 화면 상태와 API 계약을 대조한다.
 
 ---
 
 You are reviewing the **design deliverables** for a `SKELETON` change — the meta workspace for the **project-template (skeleton) repositories** (Kotlin/Spring public-api·internal-api·batch, .NET asp-net-core). Claude + Antigravity review independently. Focus on **contract/architecture correctness, propagation completeness, and consistency**.
+
+독립 SPA인 `../vue-frontend-skeleton`과 `../svelte-frontend-skeleton`의 공통 변경은 두 형제의 public-api 계약, 2차 인증과 세션 정리, 미등록 경로 거부, 상품 조회 키와 계약 테스트를 대조한다. 화면 변경은 로딩·오류·빈 상태·권한을 포함한 목업을 확인한다.
 
 ## 스켈레톤 특유의 전제
 

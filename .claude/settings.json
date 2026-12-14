@@ -4,7 +4,9 @@
       "../spring-boot-public-api-skeleton",
       "../spring-boot-internal-api-skeleton",
       "../spring-batch-skeleton",
-      "../asp-net-core-skeleton"
+      "../asp-net-core-skeleton",
+      "../vue-frontend-skeleton",
+      "../svelte-frontend-skeleton"
     ]
   },
   "env": {

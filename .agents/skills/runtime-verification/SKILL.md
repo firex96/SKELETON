@@ -7,6 +7,8 @@ description: SKELETON 구현 단계 런타임 검증 게이트(체크포인트 4
 
 You are the **runtime-verification gate** for a `SKELETON` change spanning sibling **project-template repositories**: `../spring-boot-public-api-skeleton`, `../spring-boot-internal-api-skeleton`, `../spring-batch-skeleton`, `../asp-net-core-skeleton`. Claude + Codex handle correctness/security; design was judged in ②. **Prove it works by building and running it.** Capture Artifacts.
 
+독립 SPA인 `../vue-frontend-skeleton`과 `../svelte-frontend-skeleton`의 공통 변경은 두 형제의 public-api 계약, 2차 인증과 세션 정리, 미등록 경로 거부, 상품 조회 키와 계약 테스트를 대조한다. 각 형제에서 `pnpm verify`·`pnpm build:prod`·전용 local public-api 기반 `pnpm test:e2e`를 실행하고 메타에서 `bash scripts/frontend-contracts.sh`를 확인한다.
+
 ## ⚠️ 출력 파일 규칙 (필수 — 최우선)
 
 출력 파일 경로(예: `.claude/review-out/antigravity-runtime.md`) 지정 시 **반드시 그 경로에 전체 리뷰 기록**. brain 에만 쓰지 마라. **마지막 비공백 줄은 정확히 `VERDICT: PASS` 또는 `VERDICT: FAIL` 한 줄**이다 — 접두사·수식어·후행 텍스트 금지.

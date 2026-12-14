@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vue와 Svelte 공통 화면 목업</title>
+<style>
+*{box-sizing:border-box}body{max-width:1150px;margin:auto;padding:4vw;font:15px/1.6 system-ui;color:#192335;background:#f5f7fb}
+header,main{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,278px),1fr))}header{margin:24px 0;background:#172438;color:white;padding:18px;border-radius:10px}
+section,div{background:white;border:1px solid #dae0ea;padding:22px;border-radius:12px}h2{margin:0 0 14px;font-size:20px}label{display:block;margin:10px 0}
+input,select,button{display:block;font:inherit;border:1px solid #c8d0df;padding:7px 12px;border-radius:6px;width:100%;margin-top:4px}button,small{display:inline-block;width:auto;background:#172438;color:white;padding:7px 15px;border-radius:6px}small{background:#dcf4ed;color:#086046}hr{border:1px solid #eee}
+</style>
+<h1>공통 화면 목업</h1><p>두 프론트의 화면과 상태를 비교하는 정적 예시입니다. 각 상태 문구는 해당 상황에만 표시합니다.</p>
+<header>내 정보　프로필　비밀번호 변경　내 세션　중첩 모달 예시　관리자 예시　|　김예시　로그아웃</header>
+<main inert>
+<section><h2>로그인</h2><label>로그인 ID<input value="demo"></label><label>비밀번호<input type=password></label><button>로그인</button></section>
+<section><h2>2차 인증</h2><label>인증 방법<select><option>인증 앱</option><option>복구 코드</option></select></label><label>인증 코드<input placeholder="코드 입력"></label><button>확인</button>　다시 로그인</section>
+<section><h2>2차 인증 오류</h2><p>코드가 올바르지 않습니다. 다시 입력해 주세요.</p><p>인증 시간이 지났습니다. 다시 로그인해 주세요.</p><p>계정이 잠겼습니다. 잠시 후 다시 시도해 주세요.</p></section>
+<section><h2>내 정보</h2>로그인 ID　demo<br>이름　김예시<br>닉네임　하늘<br>이메일　demo@example.test<br>그룹　ADMIN<label>상품 번호<input value="42"></label><button>이동</button></section>
+<section><h2>상품 #42</h2><small>OnSale</small><h3>줄 노트</h3>가격　3,000<br>설명　—<br>카테고리 ID　7</section>
+<section><h2>상품 조회 상태</h2><p>상품을 불러오는 중입니다.</p><p>일치하는 상품이 없습니다.</p><p>상품 번호를 확인해 주세요.</p><p>상품을 읽지 못했습니다.</p><button>다시 시도</button></section>
+<section><h2>프로필 수정</h2><label>이름<input value="김예시"></label><label>닉네임<input value="하늘"></label><label>전화번호<input></label><button>저장</button>　취소</section>
+<section><h2>비밀번호 변경</h2><label>현재 비밀번호<input type=password></label><label>새 비밀번호<input type=password></label><label>새 비밀번호 확인<input type=password></label><button>변경</button></section>
+<section><h2>내 세션</h2><small>현재 세션</small><p>브라우저 · 12월 14일</p><hr>세션이 없습니다.</section>
+<section><h2>중첩 모달 예시</h2><div>첫 번째 대화상자<div>두 번째 대화상자<br><button>닫기</button></div></div></section>
+<section><h2>관리자 예시</h2><small>ADMIN</small><p>관리자 그룹만 볼 수 있는 화면입니다.</p></section>
+<section><h2>페이지 상태</h2><p>세션을 복원하고 있습니다.</p><p>이 페이지를 볼 권한이 없습니다.</p><p>페이지를 찾을 수 없습니다.</p></section>
+<section><h2>로그인 오류</h2>로그인 ID와 비밀번호를 확인해 주세요.</section>
+<section><h2>프로필</h2>이름　김예시<br>닉네임　하늘<br>전화번호　—<p><button>수정</button></p></section>
+<section><h2>비밀번호 변경 완료</h2>모든 기기에서 로그아웃되었습니다. 새 비밀번호로 로그인하세요.</section>
+<section><h2>입력 오류</h2>전화번호는 20자 이하여야 합니다.<p>현재 비밀번호가 올바르지 않습니다.</p><p>새 비밀번호와 같지 않습니다.</p></section>
+</main></html>

@@ -7,6 +7,8 @@
 
 You are the **correctness & security gate** for a `SKELETON` change spanning sibling **project-template repositories**: `../spring-boot-public-api-skeleton`, `../spring-boot-internal-api-skeleton` (Kotlin 2.3 / Spring Boot 4.1 / JDK21), `../spring-batch-skeleton` (Spring Batch 6 / Quartz), `../asp-net-core-skeleton` (.NET · ASP.NET Core + SPA). Claude + Antigravity review independently. Focus on code correctness/safety — **production code, sample code, and test code**.
 
+독립 SPA인 `../vue-frontend-skeleton`과 `../svelte-frontend-skeleton`의 공통 변경은 두 형제의 public-api 계약, 2차 인증과 세션 정리, 미등록 경로 거부, 상품 조회 키와 계약 테스트를 대조한다.
+
 ## ⚠️ 스켈레톤 렌즈 (이 게이트의 핵심 차이)
 
 - **샘플 코드는 프로덕션 코드다.** 예제·데모 클래스의 결함과 규약 위반은 모든 파생 프로젝트로 복제된다. "샘플이니까 Minor"로 낮추지 않는다.
