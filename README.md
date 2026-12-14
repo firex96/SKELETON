@@ -113,6 +113,8 @@ cd ../asp-net-core-skeleton             && dotnet build AspNetCoreSkeletonApplic
 
 ## 문서 가이드
 
+`bash scripts/cross-review.sh design plans/ing/<slug>`와 `bash scripts/cross-review.sh code --plan plans/ing/<slug>/구현_설계.md [--repo ../형제] -- <파일...>`은 Claude 주 담당의 산출물 한 표만 실행한다. 계획 검토에는 참여하지 않는다. 기존 공용 독립 게이트와 런타임 검증은 그대로 유지한다. 실행 범위와 최종 대조는 `CROSS-REVIEW.md`를 따른다.
+
 | 문서 | 용도 |
 |------|------|
 | [`CLAUDE.md`](CLAUDE.md) | Claude Code 진입 컨텍스트 (매 세션 자동 로드) — 워크스페이스 구조, 파생 영향도 분류, 형제 동기화 규칙, 검증 명령, 산출물 분리 원칙 |

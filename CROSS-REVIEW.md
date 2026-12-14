@@ -6,6 +6,8 @@
 
 ## 진입점
 
+`bash scripts/cross-review.sh design plans/ing/<slug>`와 `bash scripts/cross-review.sh code --plan plans/ing/<slug>/구현_설계.md [--repo ../형제] -- <파일...>`은 Claude 주 담당의 산출물 한 표만 실행한다. 계획 검토에는 참여하지 않는다. 기존 공용 독립 게이트와 런타임 검증은 그대로 유지한다.
+
 - `/cross-review ing/<slug>` — 글로벌 크로스리뷰 계약(`~/.claude/skills/cross-review/SKILL.md`)을 그대로 따른다. 이 레포는 전용 entry point 를 두지 않는다. **슬러그 인자는 `ing/<slug>` 로 준다** — 글로벌 스킬이 `plans/$1/…` 를 조립하므로, 진행 중 산출물이 `plans/ing/` 아래 있는 이 레포에서는 그렇게 넣어야 경로가 맞는다(스킬 수정 없이 동작).
 - ③ 구현 계획 게이트는 `bash .claude/scripts/cr-checkpoint3.sh plans/ing/<slug>/구현_설계.md` 로 attestation 한다.
 - **①②④ 게이트를 직접 돌리는 명령은 글로벌 래퍼 `cr-gate.sh` 다.** `/cross-review` 가 부르는 것과 같은 것이며, 재현·자동화를 위해 여기 적는다. **`plan`·`design` 은 대상 인자가 필수**이고(`cr-codex.sh` 가 `${1:?}` 로 요구한다) `code`·`runtime` 은 대상이 워크스페이스 전체라 인자가 없다.
@@ -17,6 +19,14 @@
   통과 조건은 `plan`·`design` 이 마지막 비공백 줄 `DECISION: Approve`, `code` 가 `VERDICT: PASS` 이며, 요약 줄의 `CR-GATE-RESULT: APPROVED` 로 판정한다. **`status=OK` 는 실행 형식이 정상이라는 뜻일 뿐 승인이 아니다.** 이 명령이 문서에 없으면 ① 에서 「게이트 명령이 정본과 불일치」로 blocking 된다.
 - 리뷰어 binding 의 정본은 [`AGENTS.md`](AGENTS.md) 의 **Current binding** 표다 — R1=Claude(main) / R2=Codex / R3=Antigravity.
 - **④ code 게이트의 리뷰 대상에는 이 레포(`.`) 자신이 포함된다** — 형제 3레포 + SKELETON. 리뷰어가 확인해야 하는 **형제 스윕 근거**(`plans/ing/{slug}/구현_설계.md` 의 검색 패턴·대상 경로·hit별 판정)가 이 레포에 있기 때문이다. 다른 메타 워크스페이스는 `plans/` 를 코드 리뷰에서 배제할 수 있지만 SKELETON 은 반대로 간다 — 스윕 근거가 리뷰의 **필수 입력**이다. `.` 을 빼면 ④ 에서 "스윕 근거가 컨텍스트에 없다" 가 반복 blocking 된다.
+
+## Claude 검토 범위 대조
+
+저장소 관리자가 신뢰하는 로컬 기록을 대조하는 도구다. 결과 파일의 위조 방지나 비밀값 전수 탐지를 제공하지 않는다. 실행자가 파일 범위와 본문을 사전 검수한다. 결과 폴더는 Git 무시 상태를 유지한다.
+
+Python 3.9 이상과 공용 `~/.claude/scripts/cr-lane.sh`가 필요하다. 설계는 지정한 폴더의 Markdown·HTML 전체, 코드는 계획과 명시한 변경 파일만 검토한다. 숨은 경로 허용 목록은 `scripts/claude-review.py`의 PUBLIC이다. 심볼릭 링크·바이너리·혼합 스테이징은 거절한다. 입력은 체크리스트 포함 512 KiB까지다. 전송 전에 비밀값과 개인 자료를 제외한다.
+
+결과는 실행별 `.claude/review-out/claude-*/`의 review.md와 status.json이다. 종료 코드 0은 해당 범위 승인, 1은 변경 요청, 그 외는 실행·입력 오류 또는 미완료다. PARTIAL_SCOPE는 지정 밖 변경이 있다는 뜻이다. 분할 검토 후 `python3 scripts/claude-review.py verify <실행폴더명...>`으로 저장소별 변경 목록과 승인된 입력을 대조한다. 다른 작업의 메타 파일만 `--exclude <파일...>`로 명시하고 사유를 기록한다. 대상 저장소 누락은 별도로 확인한다. 검토 중이거나 검토 이후 내용이 바뀌면 해당 범위를 다시 검토한다.
 
 ## 이 레포 구성
 

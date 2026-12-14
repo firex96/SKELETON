@@ -99,6 +99,10 @@ Kotlin 3종(`public-api` / `internal-api` / `batch`)은 같은 규약을 **각�
 - **`plans/done/<slug>/`** — 완료. **완료 판정은 셋이 모두 성립할 때다**: 검증 리포트가 있다 · 관련 커밋이 대상 브랜치(형제 레포 `main`)에 들어갔다 · 미결 항목이 없거나 티켓(식별자·담당·시점)으로 이관됐다. 이동은 `git mv` 로 하고, **살아 있는 문서**(`docs/`·루트 지침·`CROSS-REVIEW.md`)의 링크를 같은 커밋에서 갱신한다. 이동한 플랜 문서 **내부**의 옛 경로 서술은 기록이므로 고치지 않는다.
 - 훅·스크립트는 경로에 의존하지 않는다(`cr-checkpoint3.sh` 는 인자 경로, 편집 게이트 훅의 `plans/*` 는 하위 경로 포함). 규칙을 바꿀 때 코드를 고칠 필요는 없고 이 절과 `README.md` 「문서 가이드」를 함께 고친다.
 
+## Claude 산출물 검토
+
+`bash scripts/cross-review.sh design plans/ing/<slug>`와 `bash scripts/cross-review.sh code --plan plans/ing/<slug>/구현_설계.md [--repo ../형제] -- <파일...>`은 Claude 주 담당의 산출물 한 표만 실행한다. 계획 검토에는 참여하지 않는다. 기존 공용 독립 게이트와 런타임 검증은 그대로 유지한다. 실행 범위와 최종 대조는 `CROSS-REVIEW.md`를 따른다.
+
 ## 구현 계획 체크포인트 3
 
 - 버그픽스/리팩터/additive 이상 구현 계획에는 `<!-- CHECKPOINT3: required -->` 를, ④만 적용되는 타이포/1줄/문서에는 `<!-- CHECKPOINT3: not-required -->` 를 포함한다. marker 가 없으면 fail-closed 로 pending 이다.
