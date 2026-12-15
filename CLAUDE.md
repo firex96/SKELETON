@@ -25,9 +25,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```
 <any-parent>/
 ├── SKELETON/                                     ← 이 레포 (plans·docs·계획) — 메타/전파 작업 진입점
-├── spring-boot-public-api-skeleton/              ← 형제 (Kotlin 2.3 / Spring Boot 4.1 / JDK21, 대외 API)
-├── spring-boot-internal-api-skeleton/            ← 형제 (Kotlin 2.3 / Spring Boot 4.1 / JDK21, 내부 API)
-├── spring-batch-skeleton/                        ← 형제 (Kotlin 2.3 / Spring Boot 4.1 / Spring Batch 6 / Quartz)
+├── spring-boot-public-api-skeleton/              ← 형제 (Kotlin 2.5 / Spring Boot 4.2 / JDK25, 대외 API)
+├── spring-boot-internal-api-skeleton/            ← 형제 (Kotlin 2.5 / Spring Boot 4.2 / JDK25, 내부 API)
+├── spring-batch-skeleton/                        ← 형제 (Kotlin 2.5 / Spring Boot 4.2 / Spring Batch 6 / Quartz)
 ├── asp-net-core-skeleton/                        ← 형제 (.NET · ASP.NET Core + SPA, `dotnet new` 템플릿)
 ├── vue-frontend-skeleton/                       ← Vue 3 · Nuxt 4
 └── svelte-frontend-skeleton/                    ← Svelte 5 · SvelteKit
@@ -178,7 +178,7 @@ Vue와 Svelte는 public-api에 연결한다. 각 형제의 `CLAUDE.md`와 `.clau
 
 ### 스택 주의
 
-- Spring Boot 4.1 / Spring Batch 6.0 패키지 재배치(`org.springframework.batch.infrastructure.item.*`, `org.springframework.batch.core.job.*` 등), Jackson 3(`tools.jackson`), Kotlin 2.3.
+- Spring Boot 4.2 / Spring Batch 6.1 패키지 재배치(`org.springframework.batch.infrastructure.item.*`, `org.springframework.batch.core.job.*` 등), Jackson 3(`tools.jackson`), Kotlin 2.5.
 
 ### 설정값·비밀값 규칙
 

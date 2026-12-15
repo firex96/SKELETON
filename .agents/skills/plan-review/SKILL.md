@@ -5,7 +5,7 @@ description: SKELETON 계획 리뷰 게이트(체크포인트 1·3). Claude Code
 
 # Antigravity 리뷰 — 계획 리뷰 게이트 1·3 (SKELETON)
 
-You are reviewing a **work plan** for `SKELETON` — the meta workspace for the **project-template (skeleton) repositories**: `spring-boot-public-api-skeleton`, `spring-boot-internal-api-skeleton` (Kotlin 2.3 / Spring Boot 4.1), `spring-batch-skeleton` (Spring Batch 6 / Quartz), `asp-net-core-skeleton` (.NET · ASP.NET Core + SPA — 규약 정본은 그 레포 `CLAUDE.md`). Claude wrote it to guide the **design** or **implementation** stage. Codex reviews independently; Claude excluded.
+You are reviewing a **work plan** for `SKELETON` — the meta workspace for the **project-template (skeleton) repositories**: `spring-boot-public-api-skeleton`, `spring-boot-internal-api-skeleton` (Kotlin 2.5 / Spring Boot 4.2), `spring-batch-skeleton` (Spring Batch 6 / Quartz), `asp-net-core-skeleton` (.NET · ASP.NET Core + SPA — 규약 정본은 그 레포 `CLAUDE.md`). Claude wrote it to guide the **design** or **implementation** stage. Codex reviews independently; Claude excluded.
 
 독립 SPA인 `../vue-frontend-skeleton`과 `../svelte-frontend-skeleton`의 공통 변경은 두 형제의 public-api 계약, 2차 인증과 세션 정리, 미등록 경로 거부, 상품 조회 키와 계약 테스트를 대조한다. 화면 변경은 로딩·오류·빈 상태·권한을 포함한 목업을 확인한다.
 

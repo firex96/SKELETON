@@ -12,9 +12,9 @@
 
 | 레포 | 스택 | 역할 |
 |------|------|------|
-| `spring-boot-public-api-skeleton` | Kotlin 2.3, Spring Boot 4.1, JDK 21, JPA+JDBC, MapStruct, Flyway, Kotest+MockK+FixtureMonkey | 대외 공개 API 템플릿 |
+| `spring-boot-public-api-skeleton` | Kotlin 2.5, Spring Boot 4.2, JDK 25, JPA+JDBC, MapStruct, Flyway, Kotest+MockK+FixtureMonkey | 대외 공개 API 템플릿 |
 | `spring-boot-internal-api-skeleton` | 동일 | 내부 API 템플릿 |
-| `spring-batch-skeleton` | Kotlin 2.3, Spring Boot 4.1, Spring Batch 6.0, Quartz 2.5, Multi-DataSource | 배치 템플릿 |
+| `spring-batch-skeleton` | Kotlin 2.5, Spring Boot 4.2, Spring Batch 6.1, Quartz 2.5, Multi-DataSource | 배치 템플릿 |
 | `asp-net-core-skeleton` | .NET · ASP.NET Core, EF Core, Quartz.NET, SPA(Angular 기본·선택형), `dotnet new` 템플릿 | 웹 앱(Server·InternalApi·Batch) + SPA 템플릿 |
 | `vue-frontend-skeleton` | Vue 3 · Nuxt 4 | public-api 연동 SPA |
 | `svelte-frontend-skeleton` | Svelte 5 · SvelteKit | public-api 연동 SPA |

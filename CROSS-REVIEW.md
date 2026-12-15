@@ -32,9 +32,9 @@ Python 3.9 이상과 공용 `~/.claude/scripts/cr-lane.sh`가 필요하다. 설�
 
 SKELETON — **워크스페이스 오케스트레이터**. 실제 코드는 형제 스켈레톤 6개(크로스리뷰 대상 해석은 `.claude/cross-review-siblings`):
 
-- `../spring-boot-public-api-skeleton` — Kotlin 2.3 / Spring Boot 4.1 / JDK21 (대외 API 템플릿)
-- `../spring-boot-internal-api-skeleton` — Kotlin 2.3 / Spring Boot 4.1 / JDK21 (내부 API 템플릿)
-- `../spring-batch-skeleton` — Spring Boot 4.1 / Spring Batch 6.0 / Quartz 2.5, Multi-DataSource (배치 템플릿)
+- `../spring-boot-public-api-skeleton` — Kotlin 2.5 / Spring Boot 4.2 / JDK25 (대외 API 템플릿)
+- `../spring-boot-internal-api-skeleton` — Kotlin 2.5 / Spring Boot 4.2 / JDK25 (내부 API 템플릿)
+- `../spring-batch-skeleton` — Spring Boot 4.2 / Spring Batch 6.1 / Quartz 2.5, Multi-DataSource (배치 템플릿)
 - `../asp-net-core-skeleton` — .NET · ASP.NET Core + SPA, `dotnet new` 템플릿. 작업은 당분간 그 레포에서 진행하고, 이 워크스페이스는 리뷰 대상 해석만 맡는다. 규약 정본은 그 레포 `CLAUDE.md`
 
 관리 대상 판정 기준: **레포명에 `skeleton` 이 붙은 레포.** 산출물(설계 계획·기획서·테스트 시나리오·구현 설계·리뷰 이력·검증 리포트)은 진행 중이면 `plans/ing/{slug}/`, 완료되면 `plans/done/{slug}/` 에 누적(추적). 완료 판정과 이동 규칙은 [`CLAUDE.md`](CLAUDE.md) 「작업 산출물 위치」.
@@ -122,7 +122,7 @@ cd ../asp-net-core-skeleton             && dotnet build AspNetCoreSkeletonApplic
 
 ## 핵심 규칙 (리뷰 시 참고)
 
-[`AGENTS.md`](AGENTS.md) §핵심 규칙 과 동일하며, 그쪽이 정본이다. 요약: 명명 규칙(Enum 접미사 없음 / `Configuration` 접미사 / 명시적 DataSource 이름 / `enums/` 패키지) · 약어 금지 · 레이어드 계층 우회 금지 · Model/DTO/Entity 분리 · 1 Class per 1 File · 클래스 레벨 `@Transactional(readOnly = true)` · Spring Boot 4.1/Batch 6.0 패키지 재배치 · Jackson 3 · 설정값·비밀값은 kebab-case 논리 키 참조(환경변수 또는 aws·azure·gcp 출처 프로필, 비밀은 기본값 없음, 예외 둘) · 식별자 `Long`/`BIGINT` · 업무 DDL FK 제약 금지 · Model `@field:JsonProperty` 전수·생성자 매핑(전부-기본값 금지) — 정본은 각 스켈레톤 `.claude/rules/conventions.md`. .NET 규칙의 정본은 `../asp-net-core-skeleton/CLAUDE.md`.
+[`AGENTS.md`](AGENTS.md) §핵심 규칙 과 동일하며, 그쪽이 정본이다. 요약: 명명 규칙(Enum 접미사 없음 / `Configuration` 접미사 / 명시적 DataSource 이름 / `enums/` 패키지) · 약어 금지 · 레이어드 계층 우회 금지 · Model/DTO/Entity 분리 · 1 Class per 1 File · 클래스 레벨 `@Transactional(readOnly = true)` · Spring Boot 4.2/Batch 6.1 패키지 재배치 · Jackson 3 · 설정값·비밀값은 kebab-case 논리 키 참조(환경변수 또는 aws·azure·gcp 출처 프로필, 비밀은 기본값 없음, 예외 둘) · 식별자 `Long`/`BIGINT` · 업무 DDL FK 제약 금지 · Model `@field:JsonProperty` 전수·생성자 매핑(전부-기본값 금지) — 정본은 각 스켈레톤 `.claude/rules/conventions.md`. .NET 규칙의 정본은 `../asp-net-core-skeleton/CLAUDE.md`.
 
 ## 티어링 (효율 밸브)
 

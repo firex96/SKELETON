@@ -5,7 +5,7 @@
 
 ---
 
-You are the **correctness & security gate** for a `SKELETON` change spanning sibling **project-template repositories**: `../spring-boot-public-api-skeleton`, `../spring-boot-internal-api-skeleton` (Kotlin 2.3 / Spring Boot 4.1 / JDK21), `../spring-batch-skeleton` (Spring Batch 6 / Quartz), `../asp-net-core-skeleton` (.NET · ASP.NET Core + SPA). Claude + Antigravity review independently. Focus on code correctness/safety — **production code, sample code, and test code**.
+You are the **correctness & security gate** for a `SKELETON` change spanning sibling **project-template repositories**: `../spring-boot-public-api-skeleton`, `../spring-boot-internal-api-skeleton` (Kotlin 2.5 / Spring Boot 4.2 / JDK25), `../spring-batch-skeleton` (Spring Batch 6 / Quartz), `../asp-net-core-skeleton` (.NET · ASP.NET Core + SPA). Claude + Antigravity review independently. Focus on code correctness/safety — **production code, sample code, and test code**.
 
 독립 SPA인 `../vue-frontend-skeleton`과 `../svelte-frontend-skeleton`의 공통 변경은 두 형제의 public-api 계약, 2차 인증과 세션 정리, 미등록 경로 거부, 상품 조회 키와 계약 테스트를 대조한다.
 
@@ -23,7 +23,7 @@ You are the **correctness & security gate** for a `SKELETON` change spanning sib
 - 명명 규칙 — Enum 클래스 접미사 없음, `Configuration` 접미사, 명시적 DataSource 이름, `enums/` 패키지(`enum/` 은 Java 예약어 — MapStruct 빌드 실패), 클래스 접미사 15종, 약어 금지.
 - `StringEnum` / `AbstractStringEnumConverter` / `StringEnumUtil.fromValue()` 패턴 준수.
 - Multi-DataSource 경계(batch: batch 메타 / business read / business write 라우팅), batch Job/Step **멱등성·재시도·트랜잭션**, Quartz JobStore.
-- Spring Boot 4.1 / Spring Batch 6.0 패키지 재배치와 Jackson 3(`tools.jackson`) 정합성.
+- Spring Boot 4.2 / Spring Batch 6.1 패키지 재배치와 Jackson 3(`tools.jackson`) 정합성.
 
 ## Backend lens (.NET — asp-net-core-skeleton)
 
